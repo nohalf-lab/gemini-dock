@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in gemini-dock
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: gemini-dock Version
+      placeholder: "e.g. v0.1.0 or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System & Display
+      options:
+        - Windows 11 (x86_64)
+        - Windows 10 (x86_64)
+        - Linux (X11)
+        - Linux (Wayland)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Active Backend
+      options:
+        - Gemini CLI (@google/gemini-cli)
+        - Antigravity CLI (agy)
+        - Local OpenAI-Compatible API (Ollama / LM Studio / llama.cpp)
+        - Headless CLI (gemini-dock ask / search)
+    validations:
+      required: true
+  - type: dropdown
+    id: theme_lang
+    attributes:
+      label: Theme
+      options:
+        - Dark
+        - Light
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug, expected behavior, and exact steps to reproduce (include DPI scale / display language if UI-related).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or terminal output (redact any secrets)
+      render: shell

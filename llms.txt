@@ -1,0 +1,48 @@
+# gemini-dock
+
+> Lightweight pure-Rust native AI sidebar (~12 MB, zero Electron, GPL-3.0-only) for Windows and Linux: embeds Gemini Web via Edge WebView2 on Windows or pairs a genuine Chromium `--app` window on Linux/macOS, and streams from the official Gemini REST API (`GEMINI_API_KEY`), OpenAI-compatible local/external servers, Antigravity (`agy`) and the official Gemini CLI. Zero telemetry; zero cookie/token extraction; never spoofs the User-Agent.
+
+## Status (honest)
+
+- Version: `0.1.0` (GitHub Release `v0.1.0` is currently an unpublished **draft**, so release download URLs return 404 until it is un-drafted).
+- License: GPL-3.0-only. Source: https://github.com/nohalf-lab/gemini-dock
+- Verified by CI: `ubuntu-latest` (fmt, clippy `-D warnings`, full test suite) and `windows-latest` (release binary build + CI artifact `gemini-dock-windows-x86_64`). Windows GUI/WebView2/DWM behaviour compiles but is not interactively verified by CI.
+
+## Docs
+
+- [README (English)](README.md)
+- [README (한국어)](README.ko.md)
+- [README (日本語)](README.ja.md)
+- [README (简体中文)](README.zh-CN.md)
+- [README (Español)](README.es.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md)
+- [Agent / contributor guide](AGENTS.md)
+
+## Build and test
+
+- Rust stable. `cargo build --release --bin gemini-dock`
+- `cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace`
+- Linux build needs the X11/Wayland dev packages listed in [.github/workflows/ci.yml](.github/workflows/ci.yml); no GTK/WebKitGTK.
+
+## Modes
+
+- **Gemini Web (default)**: Windows embeds `https://gemini.google.com/app` in Edge WebView2 with a persistent profile; Google may block sign-in inside an embedded WebView — use the 1-click official Chrome/Edge/Brave `--app` split window (normal browser login) or Direct Mode instead. Linux/macOS use the paired `--app` window.
+- **Direct Mode**: official `GEMINI_API_KEY` (Google AI Studio free tier), OpenAI-compatible endpoints (keyless local servers such as Ollama `http://127.0.0.1:11434/v1`, LM Studio `http://127.0.0.1:1234/v1`, llama.cpp, `http://127.0.0.1:8090/v1`, or API-key external endpoints), Antigravity CLI `agy`, and official `@google/gemini-cli`.
+
+## OpenAI-compatible backend & fallback
+
+- Endpoint resolution: `base_url` ending with `/v1` or `/openai` → `<base>/chat/completions`; ending with `/chat/completions` kept; otherwise `<base>/v1/chat/completions`.
+- API keys: `settings.conf` (user-only, 0600 on Unix) or environment `GEMINI_DOCK_LOCAL_API_KEY` / `OPENAI_API_KEY`; the official Gemini API reads `GEMINI_API_KEY` / `GOOGLE_API_KEY`. Env-sourced keys are not written back to `settings.conf`.
+- Errors: 401/403 → actionable auth error with the key redacted, no silent provider switch; 429/timeout → quota fallback chain (Gemini Pro → Flash → Antigravity → Local, local only when `allow_local_fallback` is on) with a `[fallback]` notice.
+- Tests: `crates/dock-backend/tests/mock_openai_fallback.rs` runs an in-process loopback mock OpenAI-compatible server (keyless streaming, Bearer key valid/invalid 401, 429 + Retry-After, fallback chain switch, local-primary no upward fallback).
+
+## Limits
+
+See the **Limits & Known Limitations** section of the README. Highlights: Windows-only embedded WebView2 and prompt injection; Direct Mode has no autonomous tool loop yet; release binaries are unsigned (verify `SHA256SUMS.txt`); no benchmark table and no telemetry.
+
+## Optional
+
+- [Install (Linux)](scripts/install.sh) · [Install (Windows)](scripts/install.ps1) — fail-closed SHA256 verification; work once a GitHub Release is published.
+- [Antigravity companion skill](integrations/antigravity-skill/SKILL.md)
+- [Claude Code companion skill](integrations/claude-skill/SKILL.md)

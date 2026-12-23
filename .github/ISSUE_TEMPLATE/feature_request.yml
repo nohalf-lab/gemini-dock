@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest a lightweight feature or workflow improvement for gemini-dock
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow is missing or clunky right now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Keep pure-Rust lightweight footprint, zero-telemetry, and Google ToS compliance in mind.
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project Alignment
+      options:
+        - label: This feature does not require unofficial OAuth token extraction, private APIs, or IDE hooking.
+          required: true
+        - label: This feature does not introduce telemetry or heavy browser runtimes.
+          required: true

@@ -1,0 +1,9 @@
+/target
+/dist
+**/*.rs.bk
+*.pdb
+.DS_Store
+Thumbs.db
+.gemini-dock-checkpoints/
+*.log
+node_modules/

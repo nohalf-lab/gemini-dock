@@ -1,0 +1,157 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build ${{ matrix.asset_name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bin_path: target/release/gemini-dock.exe
+            asset_name: gemini-dock-windows-x86_64.exe
+          - os: ubuntu-22.04
+            bin_path: target/release/gemini-dock
+            asset_name: gemini-dock-linux-x86_64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Linux GUI dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            pkg-config \
+            libxkbcommon-dev \
+            libxcb-render0-dev \
+            libxcb-shape0-dev \
+            libxcb-xfixes0-dev \
+            libwayland-dev \
+            libx11-dev
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --bin gemini-dock
+
+      - name: Inspect Linux shared libraries & GLIBC floor
+        if: runner.os == 'Linux'
+        run: |
+          ldd "${{ matrix.bin_path }}"
+          objdump -T "${{ matrix.bin_path }}" | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sort -Vu | tail -n 5
+
+      - name: Stage release asset
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp "${{ matrix.bin_path }}" "dist/${{ matrix.asset_name }}"
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            cp crates/dock-ui/icons/icon.png dist/gemini-dock.png
+          fi
+
+      - name: Upload built asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset_name }}
+          path: dist/
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    name: Generate SHA256SUMS & Publish Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built release assets
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd dist
+          sha256sum gemini-dock-windows-x86_64.exe gemini-dock-linux-x86_64 gemini-dock.png > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload assets to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          # Keep tag-triggered builds as DRAFT releases: publishing (draft: false) is a manual
+          # maintainer decision made only after CI + audit sign-off.
+          draft: true
+          files: |
+            dist/gemini-dock-windows-x86_64.exe
+            dist/gemini-dock-linux-x86_64
+            dist/gemini-dock.png
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+          body: |
+            ### Quick Install (1-Line, SHA256-Verified)
+
+            **Windows x86_64 (PowerShell, no admin required — ~12 MB pure Rust with built-in Edge WebView2, creates Start Menu & Desktop shortcuts):**
+            ```powershell
+            irm https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.ps1 | iex
+            ```
+            *(Uses the Microsoft Edge WebView2 runtime preinstalled on Windows 11 and modern Windows 10, with automatic 1-click fallback to genuine Chrome/Edge/Brave `--app` mode if unavailable. Optional: set `$env:GEMINI_DOCK_NO_DESKTOP_SHORTCUT = "1"` beforehand to skip the Desktop shortcut. On older Windows 10 PowerShell 5.1 where TLS 1.2 isn't enabled by default, prefix with `[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12;`.)*
+
+            > **Windows SmartScreen Note**: Release executables are open-source binaries built directly in GitHub Actions without a paid Authenticode certificate, so Windows Defender SmartScreen may show a warning on first launch. Verify the binary against `SHA256SUMS.txt` below, then click **More info → Run anyway**.
+
+            **Linux x86_64 (`glibc >= 2.35`, Ubuntu 22.04+ / Debian 12+ — zero GTK/WebKitGTK bloat, installs `.desktop` entry & verified icon):**
+            ```bash
+            curl -fsSL https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.sh | sh
+            # Or with wget (preinstalled on stock Ubuntu/Debian):
+            wget -qO- https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.sh | sh
+            ```
+            *(Make sure `~/.local/bin` is in your `$PATH`, or run `~/.local/bin/gemini-dock` directly. Linux runtime libraries: `libxkbcommon`, `libwayland-client` / `libX11` / `libxcb`, `libEGL` / `libGL`, and optional `zenity`/`kdialog` for native folder picker — zero GTK/WebKitGTK required. For macOS or other architectures, build from source with `cargo build --release --bin gemini-dock`.)*
+
+            ### Why `gemini-dock` Beats Bare Gemini Wrappers — Two Modes Ready in Seconds
+
+            **Mode 1 — Single-Window Gemini Web (Default · Zero API Key · Zero CLI · Zero Node.js):**
+            - **Windows**: Embeds `https://gemini.google.com/app` directly inside `gemini-dock`'s single window via standard OS **Edge WebView2** (~12 MB pure Rust — NOT a 300 MB Electron bundle!) with a **persistent Google Sign-In profile** and a **1-click External Window** escape hatch. Combine **Rules (`AGENTS.md`)**, **Skills (`SKILL.md` folders)**, **7 combinable Workflows (`/goal`..`/fix`)**, **multi-drive `@file` local code**, **`git diff`**, and **Secret Guard** masking — 1 click **injects your sanitized prompt straight into Gemini's input box** (no manual copy-paste needed; you always review and hit **Enter**!).
+            - **Linux**: Clean paired side-by-side mode with your genuine **Chrome / Edge / Brave** browser in frameless `--app=https://gemini.google.com/app` mode (zero GTK/WebKitGTK bloat, `glibc >= 2.35`).
+            - **100% Google TOS-Safe**: Standard OS WebView2 / genuine browser `--app`, zero cookie or OAuth/session-token extraction, zero private API reverse engineering, zero automated bot submission (human always reviews and hits Send), zero telemetry.
+            - Includes **1-click Copy as Gem Instructions** and **Searchable Local History (`Ctrl+K`)** with 1-click Reply Archive!
+
+            **Mode 2 — Direct Mode (Power Users — Both Windows & Linux):**
+            Switch to **Direct** in the composer or **Settings → Account & Backends** anytime:
+            1. **Official `GEMINI_API_KEY` (Google AI Studio — Free Tier, Zero Terminal, Zero Node.js)**: Get a free API key at [Google AI Studio](https://aistudio.google.com/apikey) and connect directly to Google's official Gemini API.
+            2. **Local AI (Ollama / LM Studio / llama.cpp)**: 100% offline, zero Node.js required.
+            3. **Antigravity CLI (`agy`)**: Auto-detected when [Antigravity](https://antigravity.google) (`agy`) is installed.
+            4. **Official Gemini CLI (`@google/gemini-cli` — Vertex AI / Enterprise)**: Supported for Vertex AI / enterprise accounts or with `GEMINI_API_KEY` (requires Node.js / `npm`). *Note: Google ended individual Google OAuth ("Sign in with Google") for Gemini Code Assist — individual users can use Gemini Web Mode, `GEMINI_API_KEY`, Antigravity `agy`, or Local AI.*
+
+            ### Verify Checksums
+
+            Both 1-line installers automatically verify `SHA256SUMS.txt` and **fail closed** if checksum metadata is missing or mismatched. For manual downloads, grab `SHA256SUMS.txt` alongside your binary and verify:
+            - **Linux**: `sha256sum -c SHA256SUMS.txt --ignore-missing`
+            - **Windows (PowerShell)**: `Get-FileHash .\gemini-dock-windows-x86_64.exe -Algorithm SHA256`
+
+            ### Uninstall
+
+            > **Data Warning (Windows)**: `%LOCALAPPDATA%\gemini-dock` stores `gemini-dock.exe` alongside your local chat history (`sessions.db`), settings (`settings.conf`), and persistent embedded Gemini Web login profile. Choose **binary-only** to keep your saved chats, settings, and login profile, or **full purge** to remove everything.
+
+            - **Windows — Binary & Shortcuts Only (keeps saved chats, settings & login profile)**: Close `gemini-dock`, then delete `%LOCALAPPDATA%\gemini-dock\gemini-dock.exe` and the Start Menu / Desktop `gemini-dock.lnk` shortcuts.
+            - **Windows — Full Purge (deletes binary, shortcuts, AND saved chats/settings/profile)**: Close `gemini-dock`, delete `%LOCALAPPDATA%\gemini-dock` plus Start Menu / Desktop `gemini-dock.lnk` shortcuts, and remove `%LOCALAPPDATA%\gemini-dock` from User PATH via System Properties → Environment Variables (or a `REG_EXPAND_SZ`-safe registry edit).
+            - **Linux — Binary & Launcher Only (keeps saved chats & settings)**: `rm -f ~/.local/bin/gemini-dock ~/.local/share/applications/gemini-dock.desktop ~/.local/share/icons/hicolor/256x256/apps/gemini-dock.png`
+            - **Linux — Full Purge (also deletes saved chats & settings)**: `rm -rf ~/.local/bin/gemini-dock ~/.local/share/applications/gemini-dock.desktop ~/.local/share/icons/hicolor/256x256/apps/gemini-dock.png ~/.config/gemini-dock ~/.local/share/gemini-dock`
+
+            ---
+            *Unofficial open-source project; not affiliated with, endorsed by, or sponsored by Google LLC. Gemini is a trademark of Google LLC.*

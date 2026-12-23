@@ -1,0 +1,55 @@
+gemini-dock
+Copyright (c) 2026 gemini-dock contributors
+Licensed under the GNU General Public License v3.0 (GPL-3.0-only).
+See the LICENSE file in this repository for the full license text.
+
+================================================================================
+Trademark & Non-Affiliation Notice
+================================================================================
+
+gemini-dock is an unofficial, independent open-source project. It is not
+affiliated with, endorsed by, or sponsored by Google LLC.
+
+- "Gemini" and "Google" are trademarks of Google LLC.
+- "Claude" and "Anthropic" are trademarks of Anthropic, PBC.
+- "Windows" is a trademark of Microsoft Corporation.
+- All other product names, logos, and brands are the property of their
+  respective owners and are used solely to describe interoperability.
+
+gemini-dock does not extract unofficial OAuth tokens, reverse-engineer private
+APIs, or hook into third-party editors or browsers. It invokes only the
+user-installed official CLIs (such as `@google/gemini-cli` or `agy`) or
+connects to a user-configured local OpenAI-compatible server.
+
+================================================================================
+Third-Party Open-Source Dependencies
+================================================================================
+
+This project is built in pure Rust and uses the following open-source crates
+(each governed by its respective permissive license, typically MIT and/or
+Apache-2.0, compatible with GPL-3.0):
+
+- arboard               (MIT OR Apache-2.0) — Cross-platform clipboard access
+- chrono                (MIT OR Apache-2.0) — Date and time utilities
+- dirs                  (MIT OR Apache-2.0) — Standard OS config/data directories
+- eframe / egui         (MIT OR Apache-2.0) — Immediate-mode native Rust GUI
+- futures-util          (MIT OR Apache-2.0) — Asynchronous stream combinators
+- global-hotkey         (MIT OR Apache-2.0) — Global keyboard shortcut support
+- ignore                (Unlicense OR MIT)  — Gitignore-aware fast file walking
+- image                 (MIT OR Apache-2.0) — Image decoding and encoding
+- libc                  (MIT OR Apache-2.0) — Raw platform C bindings (Linux)
+- regex                 (MIT OR Apache-2.0) — Regular expression engine
+- reqwest               (MIT OR Apache-2.0) — Async HTTP client (rustls-tls)
+- rusqlite (+ SQLite)   (MIT; SQLite Public Domain) — Embedded local database
+- serde / serde_json / serde_yaml (MIT OR Apache-2.0) — Serialization
+- similar               (Apache-2.0)        — Text diffing engine
+- sys-locale            (MIT OR Apache-2.0) — OS display language detection
+- thiserror             (MIT OR Apache-2.0) — Ergonomic error definitions
+- tokio                 (MIT)               — Asynchronous runtime
+- tracing / tracing-subscriber (MIT)        — Structured diagnostics
+- uuid                  (MIT OR Apache-2.0) — Unique identifier generation
+- which                 (MIT)               — Executable lookup on PATH
+- windows-sys           (MIT OR Apache-2.0) — Windows system bindings
+- winresource           (MIT)               — Windows executable icon and version resource embedding
+
+For the exact resolved dependency tree and versions, refer to `Cargo.lock`.
