@@ -130,7 +130,7 @@ TMP_ICON="${TMP_DIR}/${ICON_ASSET}"
 printf 'Downloading %s (%s)...\n' "$ASSET_NAME" "$VERSION"
 if ! download_file "$BIN_URL" "$TMP_BIN"; then
     printf 'Error: Could not download %s from %s.\n' "$ASSET_NAME" "$BIN_URL" >&2
-    printf 'The GitHub Release may not be published yet (the v0.1.0 release is currently a draft), so no release asset exists.\n' >&2
+    printf 'The GitHub Release may not be published yet, so no release asset exists for this version.\n' >&2
     printf 'Build from source instead (Rust stable, see .github/workflows/ci.yml for Linux dev packages):\n' >&2
     printf '  git clone https://github.com/%s.git\n' "$REPO" >&2
     printf '  cd gemini-dock && cargo build --release --bin gemini-dock\n' >&2

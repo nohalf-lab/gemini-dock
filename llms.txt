@@ -4,7 +4,7 @@
 
 ## Status (honest)
 
-- Version: `0.1.0` (GitHub Release `v0.1.0` is currently an unpublished **draft**, so release download URLs return 404 until it is un-drafted).
+- Version: `0.1.0` (GitHub Release `v0.1.0` is published with `gemini-dock-windows-x86_64.exe`, `gemini-dock-linux-x86_64`, `gemini-dock.png` and `SHA256SUMS.txt`).
 - License: GPL-3.0-only. Source: https://github.com/nohalf-lab/gemini-dock
 - Verified by CI: `ubuntu-latest` (fmt, clippy `-D warnings`, full test suite) and `windows-latest` (release binary build + CI artifact `gemini-dock-windows-x86_64`). Windows GUI/WebView2/DWM behaviour compiles but is not interactively verified by CI.
 
@@ -43,6 +43,6 @@ See the **Limits & Known Limitations** section of the README. Highlights: Window
 
 ## Optional
 
-- [Install (Linux)](scripts/install.sh) · [Install (Windows)](scripts/install.ps1) — fail-closed SHA256 verification; work once a GitHub Release is published.
+- [Install (Linux)](scripts/install.sh) · [Install (Windows)](scripts/install.ps1) — fail-closed SHA256 verification against the published `v0.1.0` release.
 - [Antigravity companion skill](integrations/antigravity-skill/SKILL.md)
 - [Claude Code companion skill](integrations/claude-skill/SKILL.md)

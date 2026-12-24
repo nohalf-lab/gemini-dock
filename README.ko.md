@@ -18,8 +18,6 @@
 
 ---
 
-> **릴리스 상태(정직 안내):** GitHub 릴리스 `v0.1.0`은 현재 **초안(draft)** 으로 잠겨 있어(미공개) `/releases/latest`와 릴리스 직접 다운로드 주소가 **404**를 반환합니다. 그동안은 [소스에서 직접 빌드](#소스에서-직접-빌드)나 Windows CI 아티팩트(**Actions → CI → `gemini-dock-windows-x86_64`**)를 사용하세요. 1줄 설치 스크립트는 릴리스가 공개되면 바로 동작합니다. [한계 및 알려진 제약](#한계-및-알려진-제약)도 읽어 주세요.
-
 ## 미리 보기
 
 <div align="center">
@@ -120,7 +118,7 @@
      wget -qO- https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.sh | sh
      ```
      *(설치 후 `~/.local/bin` 이 `$PATH` 에 포함되어 있는지 확인하거나 `~/.local/bin/gemini-dock` 으로 바로 실행하세요. 프리빌드 바이너리는 Windows x86_64 및 Linux x86_64(`glibc >= 2.35`)를 지원하며, macOS 및 기타 아키텍처는 [소스에서 직접 빌드](#소스에서-직접-빌드)를 참고하세요.)*
-   - **또는 포터블 직접 다운로드**: [최신 릴리스](https://github.com/nohalf-lab/gemini-dock/releases/latest)에서 **`gemini-dock-windows-x86_64.exe`** 또는 **`gemini-dock-linux-x86_64`** (`SHA256SUMS.txt` 포함)를 내려받으세요. *(`v0.1.0`이 아직 초안이라 현재는 404입니다 — 위 릴리스 상태 안내를 참고하세요.)*
+   - **또는 포터블 직접 다운로드**: [최신 릴리스](https://github.com/nohalf-lab/gemini-dock/releases/latest)에서 **`gemini-dock-windows-x86_64.exe`** 또는 **`gemini-dock-linux-x86_64`** (`SHA256SUMS.txt` 포함)를 내려받으세요.
 2. **실행 및 모드 선택**: 시작 메뉴/바탕화면 바로가기(또는 터미널에서 `gemini-dock`)로 실행하세요:
    - **모드 1 — Gemini 웹 (기본 · API 키 불필요 · CLI 불필요 · Node.js 불필요)**:
      - **Windows (단일 창 내장)**: **Gemini 웹 바로 시작**을 누르면 `gemini-dock` 단일 창 안에서 바로 `gemini.google.com`에 로그인하며 로그인 상태가 그대로 유지됩니다. **스킬(`SKILL.md`)**, **규칙(`AGENTS.md`)**, **조합 가능한 7종 워크플로(`/goal`..`/fix`)**, **다중 드라이브 `@파일` 로컬 코드**, **`git diff`** 를 붙이고 전송하면 **시크릿 가드** 검사 후 **클릭 한 번으로 Gemini 입력창에 바로 들어가므로** 복사·붙여넣기 없이 내용만 확인하고 **Enter**로 전송하면 됩니다. 원할 때는 상단의 **외부 창** 버튼으로 정품 Chrome/Edge/Brave `--app` 창도 원클릭으로 열 수 있습니다. **내장 WebView2에서 구글이 로그인을 막으면 그 버튼으로 정식 브라우저 로그인(계정 정지 위험 0%)을 쓰거나 Direct 모드로 전환하세요.**

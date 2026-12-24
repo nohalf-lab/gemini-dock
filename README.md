@@ -18,8 +18,6 @@
 
 ---
 
-> **Release status (honest note):** the GitHub Release `v0.1.0` is currently kept as a **draft** (not published), so `/releases/latest` and direct release-download URLs return **404** for now. Use [Build from Source](#build-from-source) or the Windows CI artifact (**Actions → CI → `gemini-dock-windows-x86_64`**) in the meantime; the one-line installers start working once the release is published. See [Limits & Known Limitations](#limits--known-limitations).
-
 ## See It in Action
 
 <div align="center">
@@ -120,7 +118,7 @@ Already using **Antigravity** or **Claude Code**? `gemini-dock` fits right into 
      wget -qO- https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.sh | sh
      ```
      *(Make sure `~/.local/bin` is in your `$PATH`, or run `~/.local/bin/gemini-dock` directly. Prebuilt binaries cover Windows x86_64 and Linux x86_64 with `glibc >= 2.35`; on macOS or other architectures, see [Build from Source](#build-from-source).)*
-   - **Or Portable Download**: Grab **`gemini-dock-windows-x86_64.exe`** or **`gemini-dock-linux-x86_64`** (with `SHA256SUMS.txt`) from the [Latest Release](https://github.com/nohalf-lab/gemini-dock/releases/latest) *(currently 404 while `v0.1.0` is an unpublished draft — see the release status note above)*.
+   - **Or Portable Download**: Grab **`gemini-dock-windows-x86_64.exe`** or **`gemini-dock-linux-x86_64`** (with `SHA256SUMS.txt`) from the [Latest Release](https://github.com/nohalf-lab/gemini-dock/releases/latest).
 2. **Launch & Choose Your Mode**: Open `gemini-dock` from Start Menu / Desktop (or run `gemini-dock`):
    - **Mode 1 — Gemini Web (Default · Zero API Key · Zero CLI · Zero Node.js)**:
      - **Windows (Single-Window Embedded)**: Click **Start Gemini Web** to sign in to `gemini.google.com` directly inside `gemini-dock`'s single window with a persistent Google login profile. Attach **Skills (`SKILL.md`)**, **Rules (`AGENTS.md`)**, **7 combinable Workflows (`/goal`..`/fix`)**, **multi-drive `@file` local code**, and `git diff` — **Secret Guard** checks and masks sensitive tokens, and 1 click **injects your prompt straight into Gemini's input box** (no copy-paste needed; just review and hit **Enter**!). A **1-click External Window** button is right in the toolbar whenever you prefer a separate Chrome/Edge/Brave `--app` window. **If Google blocks sign-in inside the embedded WebView2, use that button** (normal browser login, zero account-ban risk) or switch to Direct Mode.

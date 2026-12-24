@@ -111,7 +111,7 @@ function Install-GeminiDock {
         } catch {
             Write-Host ""
             Write-Host "Could not download $assetName from $binUrl." -ForegroundColor Yellow
-            Write-Host "The GitHub Release may not be published yet (the v0.1.0 release is currently a draft), so no release asset exists." -ForegroundColor Yellow
+            Write-Host "The GitHub Release may not be published yet, so no release asset exists for this version." -ForegroundColor Yellow
             Write-Host "Alternatives:" -ForegroundColor Cyan
             Write-Host "  1) Build from source (Rust stable): git clone https://github.com/$repo.git; cd gemini-dock; cargo build --release --bin gemini-dock"
             Write-Host "  2) Download the Windows CI artifact: GitHub -> Actions -> CI -> gemini-dock-windows-x86_64"

@@ -18,8 +18,6 @@
 
 ---
 
-> **发布状态（如实说明）：** GitHub Release `v0.1.0` 目前仍是 **草稿（draft）**、尚未公开，因此 `/releases/latest` 和发布资产直链现在会返回 **404**。在正式发布前，请使用[从源码构建](#从源码构建)或 Windows CI 构建产物（**Actions → CI → `gemini-dock-windows-x86_64`**）；发布公开后一行安装脚本即可使用。另请阅读[限制与已知问题](#限制与已知问题)。
-
 ## 效果演示
 
 <div align="center">
@@ -120,7 +118,7 @@
      wget -qO- https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.sh | sh
      ```
      *（请确保 `~/.local/bin` 已加入 `$PATH`，或直接运行 `~/.local/bin/gemini-dock`。预编译二进制覆盖 Windows x86_64 与 Linux x86_64（`glibc >= 2.35`）；macOS 或其他架构请参阅[从源码构建](#从源码构建)。）*
-   - **或下载便携单文件**：从 [最新发布页](https://github.com/nohalf-lab/gemini-dock/releases/latest)获取 **`gemini-dock-windows-x86_64.exe`** 或 **`gemini-dock-linux-x86_64`**（附带 `SHA256SUMS.txt` 校验文件）。*（`v0.1.0` 仍是未公开草稿，目前会 404 —— 见上方发布状态说明。）*
+   - **或下载便携单文件**：从 [最新发布页](https://github.com/nohalf-lab/gemini-dock/releases/latest)获取 **`gemini-dock-windows-x86_64.exe`** 或 **`gemini-dock-linux-x86_64`**（附带 `SHA256SUMS.txt` 校验文件）。
 2. **启动并选择模式**：通过开始菜单/桌面快捷方式（或终端运行 `gemini-dock`）启动：
    - **模式 1 — Gemini 网页模式（默认 · 免 API 密钥 · 免 CLI · 免 Node.js）**：
      - **Windows（单窗口内嵌）**：点击**立即开启 Gemini 网页**，直接在 `gemini-dock` 单窗口内登录 `gemini.google.com` 并持久化保持登录状态。搭配 **技能（`SKILL.md`）**、**规则（`AGENTS.md`）**、**7 种可组合工作流（`/goal`..`/fix`）**、**跨盘符 `@file` 本地代码** 与 **`git diff`** 发送 —— **密钥卫士**检查脱敏后，**一键直接填入 Gemini 输入框**（无需复制粘贴，检查后按 **Enter** 即可发送！）。工具栏还随时提供**外部窗口**按钮，可一键打开正版 Chrome/Edge/Brave `--app` 窗口。**如果 Google 在内置 WebView2 中阻止登录，请用该按钮走正常浏览器登录（账号封禁风险为零），或切换到 Direct 模式。**

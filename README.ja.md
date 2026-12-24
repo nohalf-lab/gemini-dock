@@ -18,8 +18,6 @@
 
 ---
 
-> **リリース状況（正直な注記）：** GitHub リリース `v0.1.0` は現在 **下書き（draft）** のまま非公開のため、`/releases/latest` とリリースの直接ダウンロード URL は **404** を返します。当面は [ソースからビルド](#ソースからビルド) か Windows CI アーティファクト（**Actions → CI → `gemini-dock-windows-x86_64`**）をご利用ください。1 行インストーラーはリリース公開後に動作します。[制限と既知の注意点](#制限と既知の注意点) もご覧ください。
-
 ## 動作プレビュー
 
 <div align="center">
@@ -120,7 +118,7 @@
      wget -qO- https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.sh | sh
      ```
      *（`~/.local/bin` が `$PATH` に含まれていることを確認するか、`~/.local/bin/gemini-dock` で直接起動してください。ビルド済みバイナリは Windows x86_64 および Linux x86_64（`glibc >= 2.35`）に対応しています。macOS やその他アーキテクチャは [ソースからビルド](#ソースからビルド) をご覧ください。）*
-   - **またはポータブル版ダウンロード**: [最新リリース](https://github.com/nohalf-lab/gemini-dock/releases/latest)から **`gemini-dock-windows-x86_64.exe`** または **`gemini-dock-linux-x86_64`**（`SHA256SUMS.txt` 付き）を入手します。*（`v0.1.0` がまだ下書きの間は 404 になります — 上記のリリース状況の注記を参照。）*
+   - **またはポータブル版ダウンロード**: [最新リリース](https://github.com/nohalf-lab/gemini-dock/releases/latest)から **`gemini-dock-windows-x86_64.exe`** または **`gemini-dock-linux-x86_64`**（`SHA256SUMS.txt` 付き）を入手します。
 2. **起動＆モード選択**: スタートメニュー／デスクトップ（または端末から `gemini-dock`）で起動します：
    - **モード 1 — Gemini Web（標準・API キー不要・CLI 不要・Node.js 不要）**:
      - **Windows（単一ウィンドウ内蔵）**: **Gemini Web をすぐ開始** をクリックすると、`gemini-dock` の単一ウィンドウ内でそのまま `gemini.google.com` にサインインでき、ログイン状態が保持されます。**スキル（`SKILL.md`）**、**ルール（`AGENTS.md`）**、**7 種の組み合わせワークフロー（`/goal`..`/fix`）**、**複数ドライブの `@file` ローカルコード**、**`git diff`** を添付して送ると **シークレットガード** が検査したうえで **Gemini の入力欄へ 1 クリックで直接挿入**（コピペ不要 — 確認して **Enter** を押すだけ！）。別ウィンドウで使いたいときはツールバーの **外部ウィンドウ** ボタンで正規 Chrome/Edge/Brave `--app` モードを 1 クリックで開けます。**内蔵 WebView2 で Google がサインインをブロックする場合は、そのボタンで通常のブラウザログイン（アカウント停止リスク 0%）を使うか Direct モードに切り替えてください。**

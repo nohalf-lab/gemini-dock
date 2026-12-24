@@ -18,8 +18,6 @@
 
 ---
 
-> **Estado del lanzamiento (nota honesta):** la Release de GitHub `v0.1.0` sigue actualmente como **borrador** (sin publicar), así que `/releases/latest` y las URL de descarga directa devuelven **404** por ahora. Mientras tanto usa [Compilar desde el Código Fuente](#compilar-desde-el-código-fuente) o el artefacto de CI de Windows (**Actions → CI → `gemini-dock-windows-x86_64`**); los instaladores de 1 línea funcionarán en cuanto se publique la release. Consulta también [Límites y Limitaciones Conocidas](#límites-y-limitaciones-conocidas).
-
 ## Míralo en Acción
 
 <div align="center">
@@ -120,7 +118,7 @@ La mayoría de los envoltorios de escritorio para Gemini empaquetan un pesado pa
      wget -qO- https://raw.githubusercontent.com/nohalf-lab/gemini-dock/main/scripts/install.sh | sh
      ```
      *(Asegúrate de que `~/.local/bin` esté en tu `$PATH` o ejecuta `~/.local/bin/gemini-dock` directamente. Los binarios precompilados cubren Windows x86_64 y Linux x86_64 con `glibc >= 2.35`; en macOS u otras arquitecturas consulta [Compilar desde el Código Fuente](#compilar-desde-el-código-fuente).)*
-   - **O Descarga Portátil**: Obtén **`gemini-dock-windows-x86_64.exe`** o **`gemini-dock-linux-x86_64`** (con `SHA256SUMS.txt`) desde el [Último Lanzamiento](https://github.com/nohalf-lab/gemini-dock/releases/latest) *(actualmente 404 mientras `v0.1.0` siga siendo un borrador sin publicar — ver la nota de estado arriba)*.
+   - **O Descarga Portátil**: Obtén **`gemini-dock-windows-x86_64.exe`** o **`gemini-dock-linux-x86_64`** (con `SHA256SUMS.txt`) desde el [Último Lanzamiento](https://github.com/nohalf-lab/gemini-dock/releases/latest).
 2. **Inicia y Elige tu Modo**: Abre `gemini-dock` desde Menú Inicio / Escritorio (o ejecuta `gemini-dock`):
    - **Modo 1 — Gemini Web (Predeterminado · Sin Clave API · Sin CLI · Sin Node.js)**:
      - **Windows (Integrado en Una Sola Ventana)**: Haz clic en **Iniciar Gemini Web** para iniciar sesión en `gemini.google.com` directamente dentro de la ventana única de `gemini-dock` con perfil persistente de Google. Adjunta **Habilidades (`SKILL.md`)**, **Reglas (`AGENTS.md`)**, **7 Flujos combinables (`/goal`..`/fix`)**, **código local `@file` multi-unidad** y **`git diff`** — el **Escudo de Secretos** revisa y enmascara claves sensibles y 1 clic **inyecta tu prompt directamente en la caja de entrada de Gemini** (sin copiar ni pegar; solo revísalo y pulsa **Enter**). También tienes un botón de **Ventana Externa** en la barra superior si prefieres abrir un navegador Chrome/Edge/Brave `--app` independiente. **Si Google bloquea el inicio de sesión dentro del WebView2 integrado, usa ese botón** (inicio de sesión normal del navegador, riesgo cero de bloqueo de cuenta) o cambia a Modo Directo.

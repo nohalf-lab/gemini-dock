@@ -12,7 +12,7 @@ Guidance for coding agents and contributors modifying this repository.
 ## Hard rules (do not break)
 
 1. **No Google-account-risking tricks.** Never add cookie extraction, OAuth/session-token theft, User-Agent spoofing, `--disable-blink-features=AutomationControlled`, remote-debugging flags, private endpoint hooking, or automated bot submission. Embedded WebView2 sign-in stays standard; if Google blocks it, the UX offers the official browser `--app` split window and Direct Mode instead.
-2. **Do not un-draft the `v0.1.0` GitHub Release** unless the maintainer explicitly asks. Release assets are draft until then, and docs/installers must stay honest about the 404.
+2. **`v0.1.0` is published** (published 2026-12-25 KST). New tag-triggered releases are still created as drafts; publish one only when the maintainer explicitly asks, and keep docs/installers honest about the release status.
 3. **No personal identifiers** (real name, personal handles, local paths) in code, docs, screenshots, or commits — use `nohalf-lab` only.
 4. **Zero telemetry.** No analytics, no hidden network calls. Chat history stays in local SQLite.
 5. **Secret Guard** must keep masking API keys in prompts/error text; never echo a configured key in UI errors or logs.
@@ -43,7 +43,7 @@ cargo build --release --bin gemini-dock
 - **Theme tokens**: use `Palette` tokens (`text_primary`, `text_secondary`, `text_muted`, `accent_text` for accent-coloured text on dark/light surfaces, `accent`/`on_accent` for primary button fills). `theme::tests::wcag_aa_contrast_for_text_surfaces_and_primary_buttons` enforces WCAG AA; check contrast before picking hard-coded colours.
 - **OpenAI-compatible errors**: 401/403 → `BackendError::AuthFailed` (not fallback-eligible); 429/timeout → fallback-eligible with provider detail preserved; local primary never falls back upward to cloud.
 - **API-key env fallbacks** (`AppSettings::apply_env_fallbacks_with`): `GEMINI_API_KEY` / `GOOGLE_API_KEY` fill the Gemini key when settings has none; `GEMINI_DOCK_LOCAL_API_KEY` / `OPENAI_API_KEY` fill the OpenAI-compatible key; `GEMINI_DOCK_LOCAL_BASE_URL` / `GEMINI_DOCK_LOCAL_MODEL` override the endpoint/model. Keys sourced from env must not be persisted into `settings.conf`.
-- **Docs**: keep all five READMEs (`README.md`, `.ko.md`, `.ja.md`, `.zh-CN.md`, `.es.md`) in sync, and keep `llms.txt` and the `Limits & Known Limitations` sections accurate. Be honest about unverified Windows-only behaviour and about the draft release.
+- **Docs**: keep all five READMEs (`README.md`, `.ko.md`, `.ja.md`, `.zh-CN.md`, `.es.md`) in sync, and keep `llms.txt` and the `Limits & Known Limitations` sections accurate. Be honest about unverified Windows-only behaviour and about the release status.
 
 ## Where to look first
 
